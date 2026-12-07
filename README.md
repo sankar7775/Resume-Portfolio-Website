@@ -3,13 +3,13 @@
 A responsive personal portfolio built with semantic HTML, CSS and vanilla JavaScript.
 
 ## Features
-- Navigation to Home, About, Skills, Projects, Education and Contact sections
-- Responsive desktop and mobile layouts
+- Responsive navigation, portfolio sections and mobile layout
 - Light/dark theme persisted with `localStorage`
-- Contact Me form with client-side validation
-- Contact messages stored as JSON in Chrome `localStorage`, including a unique ID and timestamp
-- Local demo admin panel that dynamically displays saved messages
-- Safe rendering of visitor-provided text using DOM text nodes
+- Contact form with client-side validation
+- Contact messages submitted to Google Apps Script and stored in Google Sheets
+- Unique response IDs and server-generated submission timestamps
+- Admin dashboard retrieves messages through a password-protected Apps Script action
+- Visitor-provided content rendered using DOM text nodes
 
 ## Project structure
 ```text
@@ -24,27 +24,28 @@ Resume-Portfolio-Website/
 └── README.md
 ```
 
-## Run locally
-Open `index.html` in a browser, or use VS Code Live Server.
+## Google Sheets setup
+The Apps Script backend is connected to a spreadsheet with a tab named `Responses` and these columns in row 1:
+`ResponseID`, `Name`, `Email`, `Subject`, `Message`, `CreatedAt`, `Status`.
 
-## Local demo admin
-The local prototype demo password is `PortfolioDemo@123`. It is hard-coded only to demonstrate the show/hide interface and local message retrieval. It is **not secure** and must not be used for real private messages.
+Apps Script Script Properties must include:
+- `ADMIN_PASSWORD`: a strong admin password. Never commit this value to GitHub.
 
-## Important localStorage limitation
-Messages are stored only in the visitor's current browser profile. They are not sent to the portfolio owner and do not synchronise across devices or visitors. This is the first learning stage required by the project brief.
+The deployed Apps Script Web App URL is configured in `js/contact.js`. The frontend uses two actions:
+- `saveMessage`: validates the form data and appends a row.
+- `getMessages`: verifies the admin password on the server and returns messages.
 
-## Next stage: Google Sheets + Apps Script
-The next implementation stage will:
-1. Create a dedicated Google Sheet with columns for ResponseID, Name, Email, Subject, Message, CreatedAt and Status.
-2. Use Apps Script to receive contact submissions and append rows.
-3. Add a protected server-side response-reading operation for the admin dashboard.
-4. Replace localStorage message storage/retrieval with the Google Sheets backend.
-5. Deploy the public website through GitHub Pages.
+After changing Apps Script code, update the existing deployment to a new version. If the Apps Script deployment URL changes, update `API_URL` in `js/contact.js`.
 
-Do not expose an unrestricted endpoint that returns private contact messages. Do not store admin secrets in public JavaScript or GitHub.
+## Security notes
+- The contact submission endpoint is publicly reachable so visitors can send messages. Add spam protection, rate limiting and monitoring before relying on it publicly.
+- Admin message retrieval checks the password server-side. Do not put the admin password in frontend JavaScript or GitHub.
+- The Apps Script Web App executes with the deploying Google account's permissions. Protect that account and the spreadsheet.
+- Test with dummy data first. Do not collect sensitive personal information until privacy and security requirements have been reviewed.
+- Browser cross-origin restrictions may affect Apps Script requests. If the browser reports a CORS or network error, the message has not been confirmed as saved; inspect Apps Script Executions and browser errors before retrying.
 
 ## Publish with GitHub Pages
-In repository Settings → Pages, choose **Deploy from a branch**, select `main` and `/ (root)`, then save. Wait for the Pages deployment and open the URL shown by GitHub.
+In repository Settings → Pages, choose **Deploy from a branch**, select `main` and `/ (root)`, then save. Open the Pages URL shown by GitHub after deployment completes.
 
 ## Personal information
-This portfolio includes education, skills, projects and certifications supplied for this project. Review the content before sharing publicly. Add your own profile photo, contact details and downloadable resume only if you want those items public.
+Review all education, skills, projects and certification details before sharing publicly. Add contact details, profile photos or a downloadable resume only if you intend them to be public.
