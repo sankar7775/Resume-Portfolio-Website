@@ -92,13 +92,13 @@
           <label for="contactMessage">Message</label><textarea id="contactMessage" name="message" rows="5" placeholder="Write your message..." required minlength="5"></textarea>
           <p class="form-feedback" id="formFeedback" role="status" aria-live="polite"></p>
           <button class="btn btn-primary submit-btn" type="submit">Send message <span>↗</span></button>
-          <p class="form-note">Demo stage: messages are saved in this browser only. Google Sheets integration will be added next.</p>
+          <p class="form-note">Messages are sent securely to the portfolio backend. Please do not submit sensitive personal information.</p>
         </form>
       </div>
     </section>
 
     <section class="admin-section section-wrap" id="admin">
-      <details class="admin-details"><summary>Administrator · View local demo messages</summary>
+      <details class="admin-details"><summary>Administrator · View submitted messages</summary>
         <div class="admin-panel">
           <form id="adminLoginForm" class="admin-login"><label for="adminPassword">Admin password</label><input id="adminPassword" type="password" autocomplete="current-password" required><button class="btn btn-secondary" type="submit">Sign in</button><p id="adminFeedback" class="form-feedback" role="status"></p><p class="form-note">Access is checked securely by the Portfolio Apps Script backend.</p></form>
           <div id="responsesPanel" class="responses-panel" hidden><div class="responses-head"><h3>Messages received</h3><button id="logoutAdmin" class="text-link" type="button">Log out</button></div><div id="responsesList"></div></div>
@@ -107,6 +107,6 @@
     </section>
   </main>
   <footer class="site-footer section-wrap"><a class="brand" href="#home"><span class="brand-mark">S</span><span>SANKAR<span class="brand-dot">.</span></span></a><p>Designed & built with curiosity.</p><a href="#home" class="back-top">BACK TO TOP ↑</a><small>© <span id="year"></span> Durgam Siva Sankar</small></footer>
-  <script src="js/main.js"></script><script src="js/contact.js"></script><script src="js/admin.js"></script>
+  <script src="js/main.js?v=3"></script><script src="js/contact.js?v=3"></script><script src="js/admin.js?v=3"></script>
 </body>
 </html>
